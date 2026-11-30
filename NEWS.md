@@ -11,6 +11,12 @@
   and lists apart the years present in one dataset only (typically the new year of a release),
   with their totals.
 
+## CWP grid
+
+* New `cwp_grid_to_1deg()`: the 25 1 degree squares of CWP 5 degree square codes, as a table to
+  join with a dataset, e.g. to share the values of a 5 degree square between its 1 degree squares.
+  It is the opposite of `cwp_grid_to_5deg()` and needs no database.
+
 ## Continuous integration
 
 * New end-to-end test: a two-step job is created from the example datasets in a temporary
