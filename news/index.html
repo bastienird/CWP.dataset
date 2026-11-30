@@ -46,6 +46,10 @@
 <li>New <code><a href="../reference/cwp_split_common_periods.html">cwp_split_common_periods()</a></code>: keeps, for each source, the years present in both datasets (the comparable part, for <code><a href="../reference/fonction_groupement.html">fonction_groupement()</a></code> or <code><a href="../reference/comprehensive_cwp_dataframe_analysis.html">comprehensive_cwp_dataframe_analysis()</a></code>), and lists apart the years present in one dataset only (typically the new year of a release), with their totals.</li>
 </ul></div>
 <div class="section level3">
+<h3 id="cwp-grid-development-version">CWP grid<a class="anchor" aria-label="anchor" href="#cwp-grid-development-version"></a></h3>
+<ul><li>New <code><a href="../reference/cwp_grid_to_1deg.html">cwp_grid_to_1deg()</a></code>: the 25 1 degree squares of CWP 5 degree square codes, as a table to join with a dataset, e.g. to share the values of a 5 degree square between its 1 degree squares. It is the opposite of <code><a href="../reference/cwp_grid_to_5deg.html">cwp_grid_to_5deg()</a></code> and needs no database.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="continuous-integration-development-version">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-development-version"></a></h3>
 <ul><li>New end-to-end test: a two-step job is created from the example datasets in a temporary directory, and <code><a href="../reference/summarising_step.html">summarising_step()</a></code> renders its HTML report. It checks the report pages, the enriched step datasets and that the maps are interactive. It is the first test going through the report templates; it needs pandoc and is skipped on CRAN.</li>
 <li>New <code>tests</code> workflow: it runs the test suite on every pull request and writes a report (totals, failing and skipped tests, duration by file) on the summary page of the run. The same report can be produced locally with <code>Rscript .github/scripts/test-report.R</code>.</li>

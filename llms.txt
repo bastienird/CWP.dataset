@@ -320,6 +320,9 @@ fusen::draw_package_structure()
 - [`cwp_explorer_service()`](https://bastienird.github.io/CWP.dataset/reference/cwp_explorer_service.md)
   : Serve the explorer for the reports of a folder
 
+- [`cwp_grid_to_1deg()`](https://bastienird.github.io/CWP.dataset/reference/cwp_grid_to_1deg.md)
+  : 1 degree squares of CWP 5 degree square codes
+
 - [`cwp_grid_to_5deg()`](https://bastienird.github.io/CWP.dataset/reference/cwp_grid_to_5deg.md)
   : 5 degree square of CWP 1 degree square codes
 
