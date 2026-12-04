@@ -77,6 +77,22 @@ test_that("summarising_step renders the HTML report of a two-step job", {
   # No PDF was asked for
   expect_length(list.files(report_dir, pattern = "\\.pdf$"), 0)
 
+  # The report is built from files: a list of the paths of the saved analyses
+  report_data <- cwp_read_object(file.path(job$entity_dir, "middleallreport_data.rds"))
+  expect_type(report_data, "list")
+  saved <- unlist(report_data[c(
+    "path_to_qs_final", "path_to_qs_summary",
+    "path_to_process_fisheries_data_list"
+  )])
+  expect_true(all(file.exists(file.path(job$entity_dir, saved))))
+  expect_length(report_data$all_list, 1)
+  expect_true(all(file.exists(unlist(report_data$all_list))))
+  # ... given to the chapters, not to the global environment of the caller
+  expect_false(exists("path_to_qs_final", envir = .GlobalEnv, inherits = FALSE))
+  # ... and bookdown leaves nothing behind
+  expect_false(file.exists(file.path(job$entity_dir, "_bookdown.yml")))
+  expect_length(list.files(report_dir, pattern = "\\.md$"), 0)
+
   # The script of the explorer is saved with the job and announced in the report
   script <- file.path(job$entity_dir, "explorer.R")
   expect_true(file.exists(script))
