@@ -20,19 +20,19 @@
 #' @examples
 #' \dontrun{
 #' build_book(
-#'   master_qs_rel   = "everything_for_bookdown_fixed.rds",
-#'   orig_setup_rmd  = system.file("rmd/Setup_markdown.Rmd", package = "CWP.dataset"),
-#'   src_paths       = c(
+#'   master_qs_rel = "everything_for_bookdown_fixed.rds",
+#'   orig_setup_rmd = system.file("rmd/Setup_markdown.Rmd", package = "CWP.dataset"),
+#'   src_paths = c(
 #'     system.file("rmd/index.Rmd", package = "CWP.dataset"),
 #'     system.file("rmd/first_and_first_to_last_and_process.Rmd", package = "CWP.dataset"),
 #'     system.file("rmd/all_child_process.Rmd", package = "CWP.dataset"),
 #'     system.file("rmd/Annexenew.Rmd", package = "CWP.dataset")
 #'   ),
-#'   book_filename      = "tableau_recapbookdowntest",
-#'   output_dir         = "_book",
-#'   template           = system.file("rmd/template.tex", package = "CWP.dataset"),
-#'   output_format      = "bookdown::pdf_document2",
-#'   new_session        = TRUE,
+#'   book_filename = "tableau_recapbookdowntest",
+#'   output_dir = "_book",
+#'   template = system.file("rmd/template.tex", package = "CWP.dataset"),
+#'   output_format = "bookdown::pdf_document2",
+#'   new_session = TRUE,
 #'   delete_merged_file = TRUE
 #' )
 #' }
@@ -105,10 +105,10 @@ build_book <- function(master_qs_rel,
       sprintf("options(CWP.dataset.interactive = %s)", isTRUE(getOption("CWP.dataset.interactive", TRUE))),
       "list2env(master_list, envir = .GlobalEnv)",
       "rm(master_list)",
-      "```",""
+      "```", ""
     )
     chunk_setup <- c(
-      "```{r setup, include=FALSE, child='Setup_markdown.Rmd'}", "" ,"```",""
+      "```{r setup, include=FALSE, child='Setup_markdown.Rmd'}", "", "```", ""
     )
     writeLines(c(chunk_load_master, chunk_setup, lines), con = dest)
   }

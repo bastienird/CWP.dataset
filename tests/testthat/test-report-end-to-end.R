@@ -5,8 +5,10 @@
 test_that("a two-step job is written as Parquet with its summaries", {
   utils::data("parameter_init_catch", envir = environment())
   utils::data("parameter_final_catch", envir = environment())
-  job <- create_mini_job(list(step1_raw = parameter_init_catch,
-                              step2_processed = parameter_final_catch))
+  job <- create_mini_job(list(
+    step1_raw = parameter_init_catch,
+    step2_processed = parameter_final_catch
+  ))
 
   step_dirs <- cwp_list_step_dirs(file.path(job$entity_dir, "Markdown"))
   expect_equal(basename(step_dirs), c("step1_raw", "step2_processed"))
@@ -17,8 +19,10 @@ test_that("a two-step job is written as Parquet with its summaries", {
   }
   first <- cwp_read_step_data(step_dirs[1])
   expect_s3_class(first, "data.frame")
-  expect_equal(sum(first$measurement_value, na.rm = TRUE),
-               sum(as.numeric(parameter_init_catch$measurement_value), na.rm = TRUE))
+  expect_equal(
+    sum(first$measurement_value, na.rm = TRUE),
+    sum(as.numeric(parameter_init_catch$measurement_value), na.rm = TRUE)
+  )
   expect_false(exists("explanation_total", envir = .GlobalEnv, inherits = FALSE))
 })
 
@@ -28,8 +32,10 @@ test_that("summarising_step renders the HTML report of a two-step job", {
 
   utils::data("parameter_init_catch", envir = environment())
   utils::data("parameter_final_catch", envir = environment())
-  job <- create_mini_job(list(step1_raw = parameter_init_catch,
-                              step2_processed = parameter_final_catch))
+  job <- create_mini_job(list(
+    step1_raw = parameter_init_catch,
+    step2_processed = parameter_final_catch
+  ))
   old_wd <- getwd()
   on.exit(setwd(old_wd), add = TRUE)
 
@@ -83,7 +89,8 @@ test_that("summarising_step renders the HTML report of a two-step job", {
   expect_true(file.exists(file.path(job$entity_dir, "explorer.rds")))
   expect_true(any(grepl("cwpOpenExplorer", html, fixed = TRUE)))
   expect_true(any(grepl("steps=entities%2Fmini_catch_dataset%2FMarkdown%2Fstep1_raw", html,
-                        fixed = TRUE)))
+    fixed = TRUE
+  )))
 })
 
 test_that("the maps of the HTML report are interactive", {
@@ -93,30 +100,41 @@ test_that("the maps of the HTML report are interactive", {
 
   utils::data("parameter_init_catch", envir = environment())
   utils::data("parameter_final_catch", envir = environment())
-  job <- create_mini_job(list(step1_raw = parameter_init_catch,
-                              step2_processed = parameter_final_catch))
+  job <- create_mini_job(list(
+    step1_raw = parameter_init_catch,
+    step2_processed = parameter_final_catch
+  ))
   old_wd <- getwd()
   on.exit(setwd(old_wd), add = TRUE)
 
   suppressWarnings(suppressMessages(
-    summarising_step(job$main_dir, NULL, job$config, source_authoritylist = "all",
-                     sizepdf = "middle", render_pdf = FALSE, interactive = TRUE)
+    summarising_step(job$main_dir, NULL, job$config,
+      source_authoritylist = "all",
+      sizepdf = "middle", render_pdf = FALSE, interactive = TRUE
+    )
   ))
-  pages <- list.files(file.path(job$entity_dir, "middleallrecappdf"), pattern = "\\.html$",
-                      full.names = TRUE)
+  pages <- list.files(file.path(job$entity_dir, "middleallrecappdf"),
+    pattern = "\\.html$",
+    full.names = TRUE
+  )
   expect_gt(length(pages), 0)
   html <- unlist(lapply(pages, readLines, warn = FALSE))
   expect_true(any(grepl("leaflet", html, fixed = TRUE)))
 
   # ... and static when interactivity is switched off
-  job_static <- create_mini_job(list(step1_raw = parameter_init_catch,
-                                     step2_processed = parameter_final_catch))
+  job_static <- create_mini_job(list(
+    step1_raw = parameter_init_catch,
+    step2_processed = parameter_final_catch
+  ))
   suppressWarnings(suppressMessages(
-    summarising_step(job_static$main_dir, NULL, job_static$config, source_authoritylist = "all",
-                     sizepdf = "middle", render_pdf = FALSE, interactive = FALSE)
+    summarising_step(job_static$main_dir, NULL, job_static$config,
+      source_authoritylist = "all",
+      sizepdf = "middle", render_pdf = FALSE, interactive = FALSE
+    )
   ))
   pages_static <- list.files(file.path(job_static$entity_dir, "middleallrecappdf"),
-                             pattern = "\\.html$", full.names = TRUE)
+    pattern = "\\.html$", full.names = TRUE
+  )
   html_static <- unlist(lapply(pages_static, readLines, warn = FALSE))
   expect_false(any(grepl("html-widget", html_static, fixed = TRUE)))
 })
