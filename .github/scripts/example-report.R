@@ -45,10 +45,12 @@ if (!all(copied)) stop("Some files of the report could not be copied to ", outpu
 # to the first one gives the report a fixed address.
 pages <- list.files(output_dir, pattern = "\\.html$")
 if (!"index.html" %in% pages) {
-  has_previous <- vapply(pages, function(page) {
+  # The "Page not found" page of the gitbook has no previous page either
+  chapters <- setdiff(pages, "404.html")
+  has_previous <- vapply(chapters, function(page) {
     any(grepl("navigation-prev", readLines(file.path(output_dir, page), warn = FALSE), fixed = TRUE))
   }, logical(1))
-  first_page <- if (any(!has_previous)) pages[!has_previous][1] else pages[1]
+  first_page <- if (any(!has_previous)) chapters[!has_previous][1] else chapters[1]
   writeLines(c(
     "<!DOCTYPE html>",
     "<html><head>",
